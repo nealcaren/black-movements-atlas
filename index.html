@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Black Movements Atlas</title>
+<meta name="description" content="Local units of Black social movements, 1896–1925: where each existed and how we know.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap">
+<style>
+/* Layout: an atlas. A 1910 map with a year rule leads; organization, county and unit pages are views of the same records. */
+:root {
+  --bg: #eef0ee; --paper: #f8f8f5; --ink: #1d2327; --muted: #5d676c; --rule: #c9cfcc;
+  --land: #e2e5df; --line: #b9c0bb; --county: #d3d8d2; --focus: #8a5a00;
+  --nacw: #7b3f8c; --unia: #1f7a4a; --hl: #d08a00;
+  --f-display: "Newsreader", Georgia, serif; --f-body: "Newsreader", Georgia, serif;
+  --f-ui: "IBM Plex Sans Condensed", "Arial Narrow", system-ui, sans-serif; --f-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #15191b; --paper: #1c2124; --ink: #e4e7e4; --muted: #9aa4a8; --rule: #343c40;
+  --land: #232a2d; --line: #475156; --county: #2d3539; --focus: #f0b54a;
+  --nacw: #c487d6; --unia: #5cc28c; --hl: #f0b54a; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #15191b; --paper: #1c2124; --ink: #e4e7e4; --muted: #9aa4a8; --rule: #343c40;
+  --land: #232a2d; --line: #475156; --county: #2d3539; --focus: #f0b54a;
+  --nacw: #c487d6; --unia: #5cc28c; --hl: #f0b54a; color-scheme: dark }
+* { box-sizing: border-box }
+body { background: var(--bg); color: var(--ink); font: 17px/1.5 var(--f-body); }
+a { color: inherit; text-decoration-color: var(--line); text-underline-offset: 3px }
+a:hover { text-decoration-color: currentColor }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px }
+.wrap { max-width: 1180px; margin: 0 auto; padding-inline: 16px }
+header.site { border-bottom: 1px solid var(--rule); background: var(--paper) }
+header.site .wrap { display: flex; flex-wrap: wrap; gap: 10px 24px; align-items: center; padding-block: 12px }
+.brand { font: 600 1.25rem/1.1 var(--f-display); text-decoration: none }
+.brand small { display: block; font: 500 .72rem var(--f-ui); letter-spacing: .08em; text-transform: uppercase; color: var(--muted) }
+nav.main { display: flex; flex-wrap: wrap; gap: 4px 18px; font: 500 .95rem var(--f-ui) }
+nav.main a { text-decoration: none; color: var(--muted) } nav.main a.on { color: var(--ink); text-decoration: underline; text-decoration-color: var(--hl) }
+.lookup { margin-left: auto; display: flex; gap: 6px; align-items: center; font: .9rem var(--f-ui) }
+.lookup input { font: inherit; padding: 6px 8px; border: 1px solid var(--rule); background: var(--bg); color: var(--ink); border-radius: 3px; width: 15rem; max-width: 60vw }
+main { padding-block: 20px 48px }
+h1 { font: 600 clamp(1.6rem, 3.5vw, 2.4rem)/1.15 var(--f-display); margin: 0 0 6px; text-wrap: balance }
+h2 { font: 600 1.35rem/1.2 var(--f-display); margin: 28px 0 8px; text-wrap: balance }
+h3 { font: 600 .8rem var(--f-ui); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 22px 0 8px }
+.lede { max-width: 68ch; color: var(--muted); margin: 0 0 14px }
+.eyebrow { font: 500 .78rem var(--f-ui); letter-spacing: .08em; text-transform: uppercase; color: var(--muted) }
+.chip { display: inline-flex; align-items: center; gap: 6px; font: 500 .8rem var(--f-ui); letter-spacing: .02em }
+.dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; flex: none }
+.dot.nacw { background: var(--nacw) } .dot.unia { background: var(--unia) }
+
+/* map */
+.atlas { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 20px; align-items: start }
+@media (max-width: 900px) { .atlas { grid-template-columns: minmax(0, 1fr) } }
+.mapbox { background: var(--paper); border: 1px solid var(--rule); border-radius: 4px; padding: 10px }
+svg.geo { width: 100%; height: auto; display: block }
+.geo .state { fill: var(--land); stroke: var(--line); stroke-width: .7 }
+.geo .county { fill: transparent; stroke: var(--county); stroke-width: .25 }
+.geo .county.has { cursor: pointer } .geo .county.has:hover { fill: var(--county) }
+.geo .county.sel { fill: var(--hl); fill-opacity: .35; stroke: var(--hl); stroke-width: .8 }
+.geo circle { stroke: var(--paper); stroke-width: .5; cursor: pointer }
+.geo circle.nacw { fill: var(--nacw) } .geo circle.unia { fill: var(--unia) }
+.geo circle.new { stroke: var(--hl); stroke-width: 1.4 }
+.geo circle.dim { opacity: .25 }
+.controls { display: grid; grid-template-columns: auto auto minmax(0, 1fr); gap: 12px 16px; align-items: center; padding: 10px 4px 2px }
+.year { font: 500 2.4rem/1 var(--f-mono); font-variant-numeric: tabular-nums; min-width: 4.2ch }
+button.play { font: 500 .9rem var(--f-ui); padding: 7px 12px; border: 1px solid var(--rule); background: var(--bg); color: var(--ink); border-radius: 3px; cursor: pointer }
+input[type=range] { width: 100%; accent-color: var(--hl) }
+.ticks { grid-column: 3; display: flex; justify-content: space-between; font: .72rem var(--f-mono); color: var(--muted); margin-top: -10px }
+.toggles { display: flex; flex-wrap: wrap; gap: 8px; padding: 10px 4px 0 }
+.toggle { font: 500 .88rem var(--f-ui); display: inline-flex; gap: 8px; align-items: center; padding: 6px 10px; border: 1px solid var(--rule); border-radius: 3px; background: var(--bg); color: var(--ink); cursor: pointer }
+.toggle[aria-pressed=false] { opacity: .5 } .toggle[aria-pressed=false] .dot { background: transparent; box-shadow: inset 0 0 0 1.5px var(--muted) }
+.toggle b { font: 500 .85rem var(--f-mono); font-variant-numeric: tabular-nums }
+.pending { font: .82rem var(--f-ui); color: var(--muted); padding: 8px 4px 0 }
+svg.spark { width: 100%; height: 90px; display: block; margin-top: 8px }
+.spark text { font: 10px var(--f-mono); fill: var(--muted) } .spark .axis { stroke: var(--rule) } .spark .now { stroke: var(--hl) }
+.spark path { fill: none; stroke-width: 1.8 } .spark path.after { stroke-dasharray: 3 4; stroke-width: 1.2; opacity: .7 } .spark path.nacw { stroke: var(--nacw) } .spark path.unia { stroke: var(--unia) }
+aside.panel { background: var(--paper); border: 1px solid var(--rule); border-radius: 4px; padding: 14px 16px; max-height: 78vh; overflow: auto }
+aside.panel .empty { color: var(--muted); font-size: .95rem }
+.mini { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px }
+.mini li { display: grid; gap: 2px } .mini .meta { font: .8rem var(--f-ui); color: var(--muted) }
+
+/* lists and cards */
+.filters { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; padding-block: 8px 4px; font: .9rem var(--f-ui) }
+.filters label { display: grid; gap: 3px; color: var(--muted) }
+.filters input, .filters select { font: inherit; color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: 3px; padding: 6px 8px }
+.count { font: .85rem var(--f-ui); color: var(--muted) }
+.state > h2 { border-bottom: 1px solid var(--rule); padding-bottom: 4px }
+.town { margin: 14px 0 4px; font: 600 1.02rem var(--f-ui) } .town span { font-weight: 400; color: var(--muted) }
+.cards { display: grid; gap: 14px }
+.card { background: var(--paper); border: 1px solid var(--rule); border-radius: 4px; padding: 14px 16px; display: grid; gap: 8px; min-width: 0 }
+.card .head { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline }
+.card .label { font: 600 1.1rem var(--f-display); text-decoration: none }
+.card .how { font: .85rem var(--f-ui); color: var(--muted) }
+.card blockquote { margin: 0; padding-left: 12px; border-left: 2px solid var(--rule); font-style: italic; overflow-wrap: anywhere }
+.card .src { font: .82rem var(--f-ui); color: var(--muted); display: flex; flex-wrap: wrap; gap: 4px 14px }
+.card .clip { max-width: 640px; width: 100%; background: var(--bg); border: 1px solid var(--rule); min-height: 60px }
+.card .clip { position: relative } .card .clip img { display: block; width: 100%; height: auto }
+.card .clip mark { position: absolute; background: var(--hl); opacity: .28; border: 1.5px solid var(--hl); border-radius: 2px; pointer-events: none }
+.card .clip.wide { max-width: 1000px }
+.card .none { font: .85rem var(--f-ui); color: var(--muted); padding: 8px }
+.card .note { font-size: .95rem; color: var(--muted) }
+.orgs { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-top: 10px }
+.org { background: var(--paper); border: 1px solid var(--rule); border-radius: 4px; padding: 14px 16px; display: grid; gap: 6px; text-decoration: none }
+.org .n { font: 500 1.6rem var(--f-mono); font-variant-numeric: tabular-nums }
+.summary { display: flex; flex-wrap: wrap; gap: 8px 22px; font: .95rem var(--f-ui); margin: 6px 0 12px }
+.countymap { max-width: 520px; background: var(--paper); border: 1px solid var(--rule); border-radius: 4px; padding: 8px }
+footer { border-top: 1px solid var(--rule); font: .85rem var(--f-ui); color: var(--muted); padding-block: 18px 30px }
+footer p { max-width: 80ch; margin: 0 0 8px }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important } }
+</style>
+
+</head><body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="#map">Black Movements Atlas<small>Local units, 1896–1928</small></a>
+  <nav class="main" id="nav"></nav>
+  <form class="lookup" id="lookup" autocomplete="off"><label for="cq">County</label>
+    <input id="cq" list="clist" placeholder="Type a county or town"><datalist id="clist"></datalist></form>
+</div></header>
+<main class="wrap" id="view"><p class="lede">Loading the atlas…</p></main>
+<footer><div class="wrap">
+  <p>Each entry is a local unit of a movement: a club, a division, a branch. It is shown with the passage that tells us it existed, quoted from our transcription, and a clip of the printed page. Places are matched to the counties of 1910.</p>
+  <p>A unit appears on the map in the year it first shows up in our sources, which can be later than its founding. Absence from the map does not mean a place had no unit.</p>
+</div></footer>
+
+<script>
+const $ = s => document.querySelector(s), esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let D, GEO, M = {}, Y0 = 1896, Y1 = 1925;
+const state = { year: 1925, on: {}, sel: null };
+const fmt = d => { if (!d) return ""; const [y, m, dd] = d.split("-").map(Number); if (!m) return String(y);
+  return new Date(y, m - 1, dd || 1).toLocaleDateString("en-US", dd ? {year: "numeric", month: "short", day: "numeric"} : {year: "numeric", month: "long"}); };
+
+// clips: files on a static host, or data-URI packs where the host caps file counts
+const packs = {};
+function clipURL(rel) {
+  if (!D.packs) return Promise.resolve("clips/" + rel);
+  const n = D.packs[rel]; if (n == null) return Promise.resolve("");
+  packs[n] = packs[n] || fetch("packs/" + n + ".json").then(r => r.json());
+  return packs[n].then(p => p[rel] || "");
+}
+const io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; io.unobserve(e.target);
+  const im = e.target; clipURL(im.dataset.clip).then(u => { if (u) im.src = u; }); }), {rootMargin: "600px"});
+const watchClips = root => root.querySelectorAll("img[data-clip]").forEach(i => io.observe(i));
+
+function card(u, opts = {}) {
+  const m = M[u.m];
+  const box = u.hl ? `<mark style="left:${u.hl[0] * 100}%;top:${u.hl[1] * 100}%;width:${u.hl[2] * 100}%;height:${u.hl[3] * 100}%" title="The quoted passage"></mark>` : "";
+  const clip = u.clip ? `<div class="clip"><img data-clip="${esc(u.clip)}" alt="Printed source: ${esc(u.quote.slice(0, 90))}" onload="if(this.naturalWidth>700)this.parentNode.classList.add('wide')">${box}</div>`
+                      : `<div class="none">No image clip for this passage.</div>`;
+  return `<article class="card" id="${u.id}">
+    <div class="head"><a class="label" href="#${u.id}">${esc(u.label)}</a>
+      <span class="chip"><span class="dot ${u.m}"></span>${esc(m.short)}</span>
+      ${opts.place ? `<span class="how">${esc(u.place)}${u.county ? `, <a href="#county-${u.fips}">${esc(u.county)}</a>` : ""}, ${esc(u.stn)}</span>` : ""}</div>
+    <div class="how">${esc(u.how)}</div>
+    <blockquote>${esc(u.quote)}</blockquote>${clip}
+    <div class="src"><span>${esc(u.src)}</span>${u.link ? `<a href="${esc(u.link)}" target="_blank" rel="noopener">See the full page ↗</a>` : ""}</div>
+    <div class="note">${esc(u.seen)} First appears ${esc(fmt(u.first))}.${u.also ? " " + esc(u.also) : ""}</div></article>`;
+}
+
+// ---------------------------------------------------------------- map
+function mapSVG(cls, focusFips) {
+  const cs = Object.entries(GEO.counties).map(([f, d]) => `<path class="county${D.counties[f] ? " has" : ""}${f === focusFips ? " sel" : ""}" data-f="${f}" d="${d}"/>`).join("");
+  return `<svg class="geo ${cls}" viewBox="0 0 ${GEO.w} ${GEO.h}" role="img" aria-label="Map of the United States, 1910 counties">
+    <g>${GEO.states.map(d => `<path class="state" d="${d}"/>`).join("")}</g><g>${cs}</g><g class="dots"></g></svg>`;
+}
+function drawDots(svg, list, r = 3.2) {
+  const g = svg.querySelector(".dots");
+  g.innerHTML = list.filter(u => u.xy).map(u => { const [x, y] = u.xy, off = u.m === "unia" ? 1.6 : -1.6;
+    return `<circle class="${u.m}${u.y0 === state.year && svg.classList.contains("map") ? " new" : ""}" data-id="${u.id}" cx="${x + off}" cy="${y}" r="${r}"><title>${esc(u.label)}, ${esc(u.place)}</title></circle>`; }).join("");
+}
+function visible() { return D.units.filter(u => state.on[u.m] && u.y0 && u.y0 <= state.year); }
+function renderMap() {
+  const ms = D.movements;
+  $("#view").innerHTML = `
+    <p class="eyebrow">The atlas</p>
+    <h1>Where Black organizations took root, ${Y0}–${Y1}</h1>
+    <p class="lede">Each dot is one local unit, placed at its town in the year it first appears in the records. Move the year or press play to watch them appear. Click a dot for the evidence, or a shaded county for everything there.</p>
+    <div class="atlas"><div class="mapbox">${mapSVG("map")}
+      <div class="controls"><div class="year" id="yr" aria-live="polite">${state.year}</div>
+        <button class="play" id="play" type="button">Play</button>
+        <input type="range" id="yrange" min="${Y0}" max="${Y1}" step="1" value="${state.year}" aria-label="Year">
+        <div class="ticks"><span>${Y0}</span><span>1905</span><span>1915</span><span>${Y1}</span></div></div>
+      <div class="toggles" id="toggles">${ms.map(m => `<button class="toggle" type="button" data-m="${m.id}" aria-pressed="${state.on[m.id]}"><span class="dot ${m.id}"></span>${esc(m.short)} <b data-n="${m.id}"></b></button>`).join("")}</div>
+      <div class="pending" id="cover" aria-live="polite"></div>
+      <div class="pending">Still being checked: ${D.pending.join(", ")}.</div>
+      <svg class="spark" id="spark" viewBox="0 0 600 90" preserveAspectRatio="none" aria-label="Units recorded by year"></svg>
+    </div><aside class="panel" id="panel"><p class="empty">Select a dot or a county on the map.</p></aside></div>
+    <h2>Organizations</h2><div class="orgs">${ms.map(m => { const n = D.units.filter(u => u.m === m.id).length;
+      return `<a class="org" href="#org-${m.id}"><span class="chip"><span class="dot ${m.id}"></span>${esc(m.years)}</span><span class="n">${n}</span><span><b>${esc(m.name)}</b>: ${esc(m.units)}</span></a>`; }).join("")}</div>`;
+  const svg = $("svg.map");
+  const update = () => {
+    $("#yr").textContent = state.year; $("#yrange").value = state.year;
+    drawDots(svg, visible());
+    D.movements.forEach(m => { const el = $(`[data-n="${m.id}"]`), pre = state.year < m.start;   // before its records: unknown, not zero
+      el.textContent = pre ? "—" : D.units.filter(u => u.m === m.id && u.y0 && u.y0 <= state.year).length;
+      el.title = pre ? `Records begin ${m.start}` : state.year > m.end ? `Records end ${m.end}` : ""; });
+    $("#cover").textContent = D.movements.filter(m => state.year < m.start || state.year > m.end)
+      .map(m => state.year < m.start ? `${m.short}: records begin ${m.start}.` : `${m.short}: records end ${m.end}; later clubs are not recorded.`).join(" ");
+    spark();
+  };
+  $("#yrange").oninput = e => { state.year = +e.target.value; update(); };
+  $("#toggles").onclick = e => { const b = e.target.closest(".toggle"); if (!b) return;
+    state.on[b.dataset.m] = !state.on[b.dataset.m]; b.setAttribute("aria-pressed", state.on[b.dataset.m]); update(); };
+  let timer = null;
+  $("#play").onclick = () => {
+    if (timer) { clearInterval(timer); timer = null; $("#play").textContent = "Play"; return; }
+    if (state.year >= Y1) state.year = Y0 - 1;
+    $("#play").textContent = "Pause";
+    timer = setInterval(() => { state.year++; update(); if (state.year >= Y1) { clearInterval(timer); timer = null; $("#play").textContent = "Play"; } },
+      matchMedia("(prefers-reduced-motion: reduce)").matches ? 900 : 550);
+  };
+  svg.onclick = e => {
+    const c = e.target.closest("circle");
+    if (c) { const u = D.units.find(x => x.id === c.dataset.id); return showPlace(u); }
+    const p = e.target.closest("path.county.has"); if (p) location.hash = "county-" + p.dataset.f;
+  };
+  update();
+}
+function showPlace(u) {
+  const here = visible().filter(x => x.xy && x.xy[0] === u.xy[0] && x.xy[1] === u.xy[1]);
+  $("#panel").innerHTML = `<p class="eyebrow">${esc(u.stn)}</p><h2 style="margin-top:2px">${esc(u.place)}</h2>
+    ${u.fips ? `<p class="how"><a href="#county-${u.fips}">${esc(u.county)}: all units ›</a></p>` : ""}
+    <ul class="mini">${here.map(x => `<li><a href="#${x.id}"><b>${esc(x.label)}</b></a>
+      <span class="meta"><span class="dot ${x.m}"></span> ${esc(M[x.m].short)} · first appears ${esc(fmt(x.first))}</span></li>`).join("")}</ul>`;
+}
+function spark() {
+  const s = $("#spark"), W = 600, H = 90, pad = 18, x = y => pad + (y - Y0) / (Y1 - Y0) * (W - 2 * pad);
+  // each movement's line is drawn only from the year its records begin (missing before, not zero); dashed after they end
+  const cum = (m, y) => D.units.filter(u => u.m === m.id && u.y0 && u.y0 <= y).length;
+  const max = Math.max(1, ...D.movements.map(m => cum(m, Y1))), yv = v => H - 14 - v / max * (H - 24);
+  const line = (m, a, b) => { const p = []; for (let y = a; y <= b; y++) p.push((p.length ? "L" : "M") + x(y).toFixed(1) + "," + yv(cum(m, y)).toFixed(1)); return p.join(""); };
+  s.innerHTML = `<line class="axis" x1="${pad}" x2="${W - pad}" y1="${H - 14}" y2="${H - 14}"/>
+    ${D.movements.map(m => `<path class="${m.id}" d="${line(m, Math.max(Y0, m.start), Math.min(Y1, m.end))}"/>` +
+      (m.end < Y1 ? `<path class="${m.id} after" d="${line(m, m.end, Y1)}"/>` : "")).join("")}
+    <line class="now" x1="${x(state.year)}" x2="${x(state.year)}" y1="4" y2="${H - 14}"/>
+    <text x="${pad}" y="${H - 2}">${Y0}</text><text x="${W - pad}" y="${H - 2}" text-anchor="end">${Y1}</text>
+    <text x="${pad}" y="10">${max} units</text>`;
+}
+
+// ---------------------------------------------------------------- organization
+function renderOrg(id) {
+  const m = M[id]; if (!m) return renderMap();
+  const us = D.units.filter(u => u.m === id);
+  const sts = [...new Set(us.map(u => u.stn))].sort();
+  $("#view").innerHTML = `<p class="eyebrow">${esc(m.years)}</p><h1>${esc(m.name)}</h1><p class="lede">${esc(m.about)}</p>
+    <div class="summary"><span><b>${us.length}</b> ${esc(m.units)}</span><span><b>${new Set(us.map(u => u.place + u.st)).size}</b> towns</span>
+      <span><b>${new Set(us.filter(u => u.fips).map(u => u.fips)).size}</b> counties</span></div>
+    ${m.data ? `<h3>Where the data come from</h3><p class="lede">${esc(m.data)}</p>` : ""}
+    <div class="countymap">${mapSVG("orgmap")}</div>
+    <form class="filters" onsubmit="return false"><label for="fq">Search<input id="fq" type="search" placeholder="Town, club or words in the quote"></label>
+      <label for="fs">State<select id="fs"><option value="">All states</option>${sts.map(s => `<option>${esc(s)}</option>`).join("")}</select></label>
+      <span class="count" id="fc"></span></form><div id="list"></div>
+    <h2>Source</h2><p class="lede">${esc(m.source)}</p>`;
+  drawDots($("svg.orgmap"), us, 3.4);
+  $("svg.orgmap").onclick = e => { const c = e.target.closest("circle"); if (c) location.hash = c.dataset.id; };
+  const draw = () => {
+    const q = $("#fq").value.trim().toLowerCase(), st = $("#fs").value;
+    const f = us.filter(u => (!st || u.stn === st) && (!q || [u.label, u.place, u.quote, u.county].join(" ").toLowerCase().includes(q)));
+    $("#fc").textContent = `${f.length} shown`;
+    const by = {}; f.forEach(u => ((by[u.stn] ??= {})[u.place + "|" + u.county] ??= []).push(u));
+    $("#list").innerHTML = Object.keys(by).sort().map(s => `<section class="state"><h2>${esc(s)}</h2>${Object.entries(by[s]).sort().map(([k, xs]) =>
+      `<div class="town">${esc(xs[0].place)} ${xs[0].fips ? `<span>· <a href="#county-${xs[0].fips}">${esc(xs[0].county)}</a></span>` : ""}</div><div class="cards">${xs.map(u => card(u)).join("")}</div>`).join("")}</section>`).join("");
+    watchClips($("#list"));
+  };
+  $("#fq").oninput = draw; $("#fs").onchange = draw; draw();
+}
+
+// ---------------------------------------------------------------- county
+function zoomTo(svg, f) {
+  const p = svg.querySelector(`path.county[data-f="${f}"]`); if (!p) return;
+  const b = p.getBBox(), s = Math.max(b.width, b.height) * 2.6 + 8;   // the county and a ring of its neighbors
+  svg.setAttribute("viewBox", `${b.x + b.width / 2 - s / 2} ${b.y + b.height / 2 - s / 2} ${s} ${s}`);
+  return s;
+}
+function renderCounty(f) {
+  const c = D.counties[f]; if (!c) { $("#view").innerHTML = `<h1>No units recorded</h1><p class="lede">We have no unit in this county. <a href="#map">Back to the map</a>.</p>`; return; }
+  const us = D.units.filter(u => u.fips === f);
+  $("#view").innerHTML = `<p class="eyebrow">${esc(c.stn)} · 1910 county</p><h1>${esc(c.name)}</h1>
+    <div class="summary">${D.movements.map(m => { const x = us.filter(u => u.m === m.id); if (!x.length) return `<span class="chip"><span class="dot ${m.id}" style="opacity:.3"></span><span>${esc(m.short)}: none recorded${m.end < 1910 || m.start > 1910 ? ` (records ${esc(m.years)})` : ""}</span></span>`;
+      const y = Math.min(...x.map(u => u.y0 || 9999)); return `<span class="chip"><span class="dot ${m.id}"></span><span>${esc(m.short)}: <b>${x.length}</b>, first ${y}</span></span>`; }).join("")}</div>
+    <div class="countymap">${mapSVG("cmap", f)}</div>
+    ${D.movements.filter(m => us.some(u => u.m === m.id)).map(m => `<h2>${esc(m.name)}</h2><div class="cards">${us.filter(u => u.m === m.id)
+      .sort((a, b) => (a.place + a.first).localeCompare(b.place + b.first)).map(u => card(u, {place: true})).join("")}</div>`).join("")}`;
+  const svg = $("svg.cmap"), span = zoomTo(svg, f) || 200;
+  drawDots(svg, D.units.filter(u => u.xy), span / 70);   // dot size follows the zoom; units elsewhere are dimmed
+  svg.querySelectorAll("circle").forEach(c => { if (!us.some(u => u.id === c.dataset.id)) c.classList.add("dim"); });
+  svg.querySelectorAll("path").forEach(p => p.style.strokeWidth = (span / 400) + "px");
+  svg.onclick = e => { const c = e.target.closest("circle"); if (c) location.hash = c.dataset.id;
+    const p = e.target.closest("path.county.has"); if (p && !c) location.hash = "county-" + p.dataset.f; };
+  watchClips($("#view"));
+}
+
+// ---------------------------------------------------------------- unit
+function renderUnit(id) {
+  const u = D.units.find(x => x.id === id); if (!u) return renderMap();
+  const near = u.fips ? D.units.filter(x => x.fips === u.fips && x.id !== u.id) : [];
+  $("#view").innerHTML = `<p class="eyebrow"><a href="#org-${u.m}">${esc(M[u.m].name)}</a></p><h1>${esc(u.label)}</h1>
+    <p class="lede">${esc(u.place)}, ${u.fips ? `<a href="#county-${u.fips}">${esc(u.county)}</a>, ` : ""}${esc(u.stn)}</p>
+    <div class="cards">${card(u)}</div>
+    ${near.length ? `<h3>Also in ${esc(u.county)}</h3><ul class="mini">${near.map(x => `<li><a href="#${x.id}"><b>${esc(x.label)}</b></a>
+      <span class="meta"><span class="dot ${x.m}"></span> ${esc(M[x.m].short)} · ${esc(x.place)} · first appears ${esc(fmt(x.first))}</span></li>`).join("")}</ul>` : ""}`;
+  watchClips($("#view"));
+}
+
+// ---------------------------------------------------------------- router
+function route() {
+  const h = decodeURIComponent(location.hash.slice(1));
+  document.querySelectorAll("nav.main a").forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + (h || "map")));
+  if (h.startsWith("org-")) renderOrg(h.slice(4));
+  else if (h.startsWith("county-")) renderCounty(h.slice(7));
+  else if (/^(nacw|unia|naacp|nnbl|council|niagara)-[0-9a-f]{8}$/.test(h)) renderUnit(h);
+  else renderMap();
+  if (h && h !== "map") window.scrollTo(0, 0);
+}
+Promise.all([fetch("data.json?v=a5997a4a").then(r => r.json()), fetch("geo.json?v=a5997a4a").then(r => r.json())]).then(([d, g]) => {
+  D = d; GEO = g; D.movements.forEach(m => { M[m.id] = m; state.on[m.id] = true; });
+  const ys = D.units.map(u => u.y0).filter(Boolean); Y0 = Math.min(1896, ...ys); Y1 = Math.max(...ys); state.year = Y1;
+  $("#nav").innerHTML = `<a href="#map">Map</a>` + D.movements.map(m => `<a href="#org-${m.id}">${esc(m.short)}</a>`).join("");
+  const opts = []; Object.entries(D.counties).forEach(([f, c]) => opts.push([`${c.name}, ${c.stn}`, "county-" + f]));
+  const towns = {}; D.units.forEach(u => { if (u.fips) towns[`${u.place}, ${u.stn}`] = "county-" + u.fips; });
+  Object.entries(towns).forEach(([k, v]) => opts.push([k, v])); opts.sort();
+  const look = Object.fromEntries(opts);
+  $("#clist").innerHTML = opts.map(o => `<option value="${esc(o[0])}">`).join("");
+  const go = () => { const v = look[$("#cq").value]; if (v) { location.hash = v; $("#cq").value = ""; } };
+  $("#cq").addEventListener("change", go); $("#lookup").onsubmit = e => { e.preventDefault(); go(); };
+  window.onhashchange = route; route();
+}).catch(() => { $("#view").innerHTML = `<p class="lede">The atlas data did not load. Reload the page to try again.</p>`; });
+</script>
+
+</body></html>
