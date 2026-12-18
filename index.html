@@ -11,18 +11,18 @@
 :root {
   --bg: #eef0ee; --paper: #f8f8f5; --ink: #1d2327; --muted: #5d676c; --rule: #c9cfcc;
   --land: #e2e5df; --line: #b9c0bb; --county: #d3d8d2; --focus: #8a5a00;
-  --nacw: #7b3f8c; --unia: #1f7a4a; --council: #a3471f; --hl: #d08a00;
+  --nacw: #7b3f8c; --unia: #1f7a4a; --council: #a3471f; --naacp: #1d5b8f; --hl: #d08a00;
   --f-display: "Newsreader", Georgia, serif; --f-body: "Newsreader", Georgia, serif;
   --f-ui: "IBM Plex Sans Condensed", "Arial Narrow", system-ui, sans-serif; --f-mono: "IBM Plex Mono", ui-monospace, monospace;
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
   --bg: #15191b; --paper: #1c2124; --ink: #e4e7e4; --muted: #9aa4a8; --rule: #343c40;
   --land: #232a2d; --line: #475156; --county: #2d3539; --focus: #f0b54a;
-  --nacw: #c487d6; --unia: #5cc28c; --council: #e88b5e; --hl: #f0b54a; color-scheme: dark } }
+  --nacw: #c487d6; --unia: #5cc28c; --council: #e88b5e; --naacp: #6aa8de; --hl: #f0b54a; color-scheme: dark } }
 :root[data-theme="dark"] {
   --bg: #15191b; --paper: #1c2124; --ink: #e4e7e4; --muted: #9aa4a8; --rule: #343c40;
   --land: #232a2d; --line: #475156; --county: #2d3539; --focus: #f0b54a;
-  --nacw: #c487d6; --unia: #5cc28c; --council: #e88b5e; --hl: #f0b54a; color-scheme: dark }
+  --nacw: #c487d6; --unia: #5cc28c; --council: #e88b5e; --naacp: #6aa8de; --hl: #f0b54a; color-scheme: dark }
 * { box-sizing: border-box }
 body { background: var(--bg); color: var(--ink); font: 17px/1.5 var(--f-body); }
 a { color: inherit; text-decoration-color: var(--line); text-underline-offset: 3px }
@@ -45,7 +45,7 @@ h3 { font: 600 .8rem var(--f-ui); letter-spacing: .08em; text-transform: upperca
 .eyebrow { font: 500 .78rem var(--f-ui); letter-spacing: .08em; text-transform: uppercase; color: var(--muted) }
 .chip { display: inline-flex; align-items: center; gap: 6px; font: 500 .8rem var(--f-ui); letter-spacing: .02em }
 .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; flex: none }
-.dot.nacw { background: var(--nacw) } .dot.council { background: var(--council) } .dot.unia { background: var(--unia) }
+.dot.nacw { background: var(--nacw) } .dot.council { background: var(--council) } .dot.naacp { background: var(--naacp) } .dot.unia { background: var(--unia) }
 
 /* map */
 .atlas { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 20px; align-items: start }
@@ -57,7 +57,7 @@ svg.geo { width: 100%; height: auto; display: block }
 .geo .county.has { cursor: pointer } .geo .county.has:hover { fill: var(--county) }
 .geo .county.sel { fill: var(--hl); fill-opacity: .35; stroke: var(--hl); stroke-width: .8 }
 .geo circle { stroke: var(--paper); stroke-width: .5; cursor: pointer }
-.geo circle.nacw { fill: var(--nacw) } .geo circle.council { fill: var(--council) } .geo circle.unia { fill: var(--unia) }
+.geo circle.nacw { fill: var(--nacw) } .geo circle.council { fill: var(--council) } .geo circle.naacp { fill: var(--naacp) } .geo circle.unia { fill: var(--unia) }
 .geo circle.new { stroke: var(--hl); stroke-width: 1.4 }
 .geo circle.dim { opacity: .25 }
 .controls { display: grid; grid-template-columns: auto auto minmax(0, 1fr); gap: 12px 16px; align-items: center; padding: 10px 4px 2px }
@@ -72,7 +72,7 @@ input[type=range] { width: 100%; accent-color: var(--hl) }
 .pending { font: .82rem var(--f-ui); color: var(--muted); padding: 8px 4px 0 }
 svg.spark { width: 100%; height: 90px; display: block; margin-top: 8px }
 .spark text { font: 10px var(--f-mono); fill: var(--muted) } .spark .axis { stroke: var(--rule) } .spark .now { stroke: var(--hl) }
-.spark path { fill: none; stroke-width: 1.8 } .spark path.after { stroke-dasharray: 3 4; stroke-width: 1.2; opacity: .7 } .spark path.nacw { stroke: var(--nacw) } .spark path.council { stroke: var(--council) } .spark path.unia { stroke: var(--unia) }
+.spark path { fill: none; stroke-width: 1.8 } .spark path.after { stroke-dasharray: 3 4; stroke-width: 1.2; opacity: .7 } .spark path.nacw { stroke: var(--nacw) } .spark path.council { stroke: var(--council) } .spark path.naacp { stroke: var(--naacp) } .spark path.unia { stroke: var(--unia) }
 aside.panel { background: var(--paper); border: 1px solid var(--rule); border-radius: 4px; padding: 14px 16px; max-height: 78vh; overflow: auto }
 aside.panel .empty { color: var(--muted); font-size: .95rem }
 .mini { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px }
@@ -310,7 +310,7 @@ function route() {
   else renderMap();
   if (h && h !== "map") window.scrollTo(0, 0);
 }
-Promise.all([fetch("data.json?v=eaa44f12").then(r => r.json()), fetch("geo.json?v=eaa44f12").then(r => r.json())]).then(([d, g]) => {
+Promise.all([fetch("data.json?v=385643a7").then(r => r.json()), fetch("geo.json?v=385643a7").then(r => r.json())]).then(([d, g]) => {
   D = d; GEO = g; D.movements.forEach(m => { M[m.id] = m; state.on[m.id] = true; });
   const ys = D.units.map(u => u.y0).filter(Boolean); Y0 = Math.min(1896, ...ys); Y1 = Math.max(...ys); state.year = Y1;
   $("#nav").innerHTML = `<a href="#map">Map</a>` + D.movements.map(m => `<a href="#org-${m.id}">${esc(m.short)}</a>`).join("");
