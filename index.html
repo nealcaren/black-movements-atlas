@@ -144,7 +144,7 @@ footer p { max-width: 80ch; margin: 0 0 8px }
 <script>
 const $ = s => document.querySelector(s), esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 let D, GEO, M = {}, Y0 = 1896, Y1 = 1925;
-const state = { year: 1925, on: {}, sel: null, timer: null, playing: false };
+const state = { year: 1925, t: 1925.9999, prevT: 0, on: {}, sel: null, timer: null, playing: false };
 const fmt = d => { if (!d) return ""; const [y, m, dd] = d.split("-").map(Number); if (!m) return String(y);
   return new Date(y, m - 1, dd || 1).toLocaleDateString("en-US", dd ? {year: "numeric", month: "short", day: "numeric"} : {year: "numeric", month: "long"}); };
 
@@ -189,12 +189,12 @@ function drawDots(svg, list, r = 3.2) {
   // units at the same point fan out on a golden-angle spiral (deterministic: movement order, then first date, then id)
   const at = {}; list.filter(u => u.xy).forEach(u => (at[u.xy.join(",")] ??= []).push(u));
   const sel = state.sel && state.sel.join(",");
-  g.innerHTML = Object.entries(at).map(([k, us]) => { us.sort((a, b) => order[a.m] - order[b.m] || (a.first || "").localeCompare(b.first || "") || a.id.localeCompare(b.id));
+  g.innerHTML = Object.entries(at).map(([k, us]) => { us.sort((a, b) => (a.t || 0) - (b.t || 0) || a.id.localeCompare(b.id));
     return us.map((u, i) => { const a = i * 2.399963, d = r * (us.length > 8 ? 0.45 : 1.05) * Math.sqrt(i), [x, y] = u.xy;   // dense towns pack tighter, so a city stays a city
-      const cls = u.m + (u.y0 === state.year && svg.classList.contains("map") && state.playing ? " new" : "") + (k === sel && svg.classList.contains("map") ? " selected" : "");
+      const cls = u.m + (state.playing && svg.classList.contains("map") && u.t > state.prevT && u.t <= state.t ? " new" : "") + (k === sel && svg.classList.contains("map") ? " selected" : "");
       return `<circle class="${cls}" data-id="${u.id}" cx="${(x + Math.cos(a) * d).toFixed(1)}" cy="${(y + Math.sin(a) * d).toFixed(1)}" r="${r.toFixed(2)}"></circle>`; }).join(""); }).join("");
 }
-function visible() { return D.units.filter(u => state.on[u.m] && u.y0 && u.y0 <= state.year); }
+function visible() { return D.units.filter(u => state.on[u.m] && u.t && u.t <= state.t); }
 function renderMap() {
   const ms = D.movements;
   $("#view").innerHTML = `
@@ -215,9 +215,12 @@ function renderMap() {
     <h2>Organizations</h2><div class="orgs">${ms.map(m => { const n = D.units.filter(u => u.m === m.id).length;
       return `<a class="org ${m.id}" href="#org-${m.id}"><span class="chip"><span class="dot ${m.id}"></span>${esc(m.years)}</span>${mapSVG("mini mini-" + m.id, null, true)}<span class="n">${n.toLocaleString()}</span><span><b>${esc(m.name)}</b>: ${esc(m.units)}</span></a>`; }).join("")}</div>`;
   const svg = $("svg.map"), tip = $("#tip");
+  let lastYear = null;
   const update = () => {
-    $("#yr").textContent = state.year; $("#yrange").value = state.year;
     const vis = visible(); drawDots(svg, vis, dotR(svg, 3.2));
+    if (state.playing && state.year === lastYear) return;   // the rest changes once a year
+    lastYear = state.year;
+    $("#yr").textContent = state.year; $("#yrange").value = state.year;
     const lit = new Set(vis.map(u => u.fips)); svg.querySelectorAll("path.county").forEach(p => p.classList.toggle("lit", lit.has(p.dataset.f)));
     D.movements.forEach(m => { const mini = $(".mini-" + m.id); if (mini) drawDots(mini, D.units.filter(u => u.m === m.id && u.y0 && u.y0 <= state.year), 7); });
     if (state.sel) { const u = vis.find(x => x.xy && x.xy.join(",") === state.sel.join(",")); if (u) showPlace(u, true); else { state.sel = null; $("#panel").innerHTML = `<p class="empty">Select a dot or a county on the map.</p>`; } }
@@ -228,16 +231,21 @@ function renderMap() {
       .map(m => state.year < m.start ? `${m.short}: records begin ${m.start}.` : `${m.short}: records end ${m.end}; later clubs are not recorded.`).join(" ");
     spark();
   };
-  $("#yrange").oninput = e => { state.year = +e.target.value; update(); };
+  $("#yrange").oninput = e => { if (state.timer) stop(); state.year = +e.target.value; state.t = state.year + .9999; update(); };
   $("#toggles").onclick = e => { const b = e.target.closest(".toggle"); if (!b) return;
-    state.on[b.dataset.m] = !state.on[b.dataset.m]; b.setAttribute("aria-pressed", state.on[b.dataset.m]); update(); };
+    state.on[b.dataset.m] = !state.on[b.dataset.m]; b.setAttribute("aria-pressed", state.on[b.dataset.m]); lastYear = null; update(); };
   const stop = () => { clearInterval(state.timer); state.timer = null; state.playing = false; const b = $("#play"); if (b) b.textContent = "▶ Play"; };
   $("#play").onclick = () => {
     if (state.timer) return stop();
-    if (state.year >= Y1) state.year = Y0 - 1;
-    $("#play").textContent = "❚❚ Pause"; state.playing = true;
-    state.timer = setInterval(() => { if (!$("#play")) return stop(); state.year++; update(); if (state.year >= Y1) { stop(); update(); } },
-      matchMedia("(prefers-reduced-motion: reduce)").matches ? 900 : 600);
+    // from the end (or a year with nothing yet), start the year before the first unit of the movements switched on
+    const first = Math.min(...D.units.filter(u => state.on[u.m] && u.y0).map(u => u.y0));
+    if (state.year >= Y1 || state.year < first) { state.year = first - 1; state.t = first - 1; }
+    else state.t = Math.min(state.t, state.year);           // resume from the start of the shown year
+    $("#play").textContent = "❚❚ Pause"; state.playing = true; lastYear = null;
+    const slow = matchMedia("(prefers-reduced-motion: reduce)").matches, step = slow ? 1 : 1 / 12;   // a month a tick
+    state.timer = setInterval(() => { if (!$("#play")) return stop();
+      state.prevT = state.t; state.t += step; state.year = Math.floor(state.t); update();
+      if (state.t >= Y1 + 1) { stop(); state.year = Y1; state.t = Y1 + .9999; lastYear = null; update(); } }, slow ? 900 : 55);
   };
   svg.onmousemove = e => { const c = e.target.closest("circle"); if (!c) { tip.hidden = true; return; }
     const u = D.units.find(x => x.id === c.dataset.id), b = $(".mapbox").getBoundingClientRect();
@@ -351,7 +359,10 @@ function route() {
 }
 Promise.all([fetch("data.json?v=1f923dca").then(r => r.json()), fetch("geo.json?v=1f923dca").then(r => r.json())]).then(([d, g]) => {
   D = d; GEO = g; D.movements.forEach(m => { M[m.id] = m; state.on[m.id] = true; });
-  const ys = D.units.map(u => u.y0).filter(Boolean); Y0 = Math.min(1896, ...ys); Y1 = Math.max(...ys); state.year = Y1;
+  const frac = id => { let h = 0; for (const c of id) h = (h * 31 + c.charCodeAt(0)) >>> 0; return (h % 1000) / 1000; };
+  D.units.forEach(u => { if (!u.y0) return; const [y, m, dd] = (u.first || String(u.y0)).split("-").map(Number);
+    u.t = u.y0 + (y === u.y0 && m ? (m - 1 + (dd ? (dd - 1) / 31 : frac(u.id))) / 12 : frac(u.id) * .999); });
+  const ys = D.units.map(u => u.y0).filter(Boolean); Y0 = Math.min(1896, ...ys); Y1 = Math.max(...ys); state.year = Y1; state.t = Y1 + .9999;
   $("#nav").innerHTML = `<a href="#map">Map</a>` + D.movements.map(m => `<a href="#org-${m.id}">${esc(m.short)}</a>`).join("");
   const opts = []; Object.entries(D.counties).forEach(([f, c]) => opts.push([`${c.name}, ${c.stn}`, "county-" + f]));
   const towns = {}; D.units.forEach(u => { if (u.fips) towns[`${u.place}, ${u.stn}`] = "county-" + u.fips; });
