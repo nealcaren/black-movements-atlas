@@ -10,19 +10,19 @@
 /* Layout: an atlas. A 1910 map with a year rule leads; organization, county and unit pages are views of the same records. */
 :root {
   --bg: #eef0ee; --paper: #f8f8f5; --ink: #1d2327; --muted: #5d676c; --rule: #c9cfcc;
-  --land: #e2e5df; --line: #b9c0bb; --county: #d3d8d2; --focus: #8a5a00;
-  --nacw: #7b3f8c; --unia: #1f7a4a; --council: #a3471f; --naacp: #1d5b8f; --niagara: #7a6a12; --nnbl: #2a6f73; --hl: #d08a00;
+  --land: #ecebe4; --line: #a9b0aa; --county: #dcdcd3; --lit: #ece6d6; --focus: #8a5a00;
+  --nacw: #7b3f8c; --unia: #1f7a4a; --council: #b5461a; --naacp: #1d5b8f; --niagara: #8a7410; --nnbl: #b8336a; --hl: #d08a00;
   --f-display: "Newsreader", Georgia, serif; --f-body: "Newsreader", Georgia, serif;
   --f-ui: "IBM Plex Sans Condensed", "Arial Narrow", system-ui, sans-serif; --f-mono: "IBM Plex Mono", ui-monospace, monospace;
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
   --bg: #15191b; --paper: #1c2124; --ink: #e4e7e4; --muted: #9aa4a8; --rule: #343c40;
-  --land: #232a2d; --line: #475156; --county: #2d3539; --focus: #f0b54a;
-  --nacw: #c487d6; --unia: #5cc28c; --council: #e88b5e; --naacp: #6aa8de; --niagara: #d6c25a; --nnbl: #6cc3c7; --hl: #f0b54a; color-scheme: dark } }
+  --land: #1f2629; --line: #55616a; --county: #2a3236; --lit: #2a2b26; --focus: #f0b54a;
+  --nacw: #c98ddb; --unia: #5cc28c; --council: #ef8c5c; --naacp: #6aa8de; --niagara: #e0cb5e; --nnbl: #f27aa8; --hl: #f0b54a; color-scheme: dark } }
 :root[data-theme="dark"] {
   --bg: #15191b; --paper: #1c2124; --ink: #e4e7e4; --muted: #9aa4a8; --rule: #343c40;
-  --land: #232a2d; --line: #475156; --county: #2d3539; --focus: #f0b54a;
-  --nacw: #c487d6; --unia: #5cc28c; --council: #e88b5e; --naacp: #6aa8de; --niagara: #d6c25a; --nnbl: #6cc3c7; --hl: #f0b54a; color-scheme: dark }
+  --land: #1f2629; --line: #55616a; --county: #2a3236; --lit: #2a2b26; --focus: #f0b54a;
+  --nacw: #c98ddb; --unia: #5cc28c; --council: #ef8c5c; --naacp: #6aa8de; --niagara: #e0cb5e; --nnbl: #f27aa8; --hl: #f0b54a; color-scheme: dark }
 * { box-sizing: border-box }
 body { background: var(--bg); color: var(--ink); font: 17px/1.5 var(--f-body); }
 a { color: inherit; text-decoration-color: var(--line); text-underline-offset: 3px }
@@ -39,6 +39,8 @@ nav.main a { text-decoration: none; color: var(--muted) } nav.main a.on { color:
 .lookup input { font: inherit; padding: 6px 8px; border: 1px solid var(--rule); background: var(--bg); color: var(--ink); border-radius: 3px; width: 15rem; max-width: 60vw }
 main { padding-block: 20px 48px }
 h1 { font: 600 clamp(1.6rem, 3.5vw, 2.4rem)/1.15 var(--f-display); margin: 0 0 6px; text-wrap: balance }
+h1.cover { font-size: clamp(2.2rem, 5.2vw, 4rem); line-height: .98; letter-spacing: -.03em; max-width: 22ch; margin-bottom: 12px }
+h1.cover em { font-style: italic; color: var(--hl) }
 h2 { font: 600 1.35rem/1.2 var(--f-display); margin: 28px 0 8px; text-wrap: balance }
 h3 { font: 600 .8rem var(--f-ui); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 22px 0 8px }
 .lede { max-width: 68ch; color: var(--muted); margin: 0 0 14px }
@@ -48,35 +50,43 @@ h3 { font: 600 .8rem var(--f-ui); letter-spacing: .08em; text-transform: upperca
 .dot.nacw { background: var(--nacw) } .dot.council { background: var(--council) } .dot.naacp { background: var(--naacp) } .dot.unia { background: var(--unia) } .dot.niagara { background: var(--niagara) } .dot.nnbl { background: var(--nnbl) }
 
 /* map */
-.atlas { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 20px; align-items: start }
+.atlas { display: grid; grid-template-columns: minmax(0, 1fr) 290px; gap: 18px; align-items: start }
 @media (max-width: 900px) { .atlas { grid-template-columns: minmax(0, 1fr) } }
-.mapbox { background: var(--paper); border: 1px solid var(--rule); border-radius: 4px; padding: 10px }
+.mapbox { background: var(--paper); border-radius: 8px; padding: 14px 16px; position: relative; box-shadow: 0 1px 0 var(--rule) }
 svg.geo { width: 100%; height: auto; display: block }
-.geo .state { fill: var(--land); stroke: var(--line); stroke-width: .7 }
-.geo .county { fill: transparent; stroke: var(--county); stroke-width: .25 }
+.geo .state { fill: var(--land); stroke: var(--line); stroke-width: 1.1 }
+.geo .county { fill: transparent; stroke: var(--county); stroke-width: .15 }
+.geo .county.lit { fill: var(--lit) }
 .geo .county.has { cursor: pointer } .geo .county.has:hover { fill: var(--county) }
 .geo .county.sel { fill: var(--hl); fill-opacity: .35; stroke: var(--hl); stroke-width: .8 }
-.geo circle { stroke: var(--paper); stroke-width: .5; cursor: pointer }
+.geo circle { stroke: var(--paper); stroke-width: .6; fill-opacity: .92; cursor: pointer }
+.geo circle.selected { stroke: var(--ink); stroke-width: 1.8; fill-opacity: 1 }
+.geo circle:hover { stroke: var(--ink); stroke-width: 1.2 }
 .geo circle.nacw { fill: var(--nacw) } .geo circle.council { fill: var(--council) } .geo circle.naacp { fill: var(--naacp) } .geo circle.unia { fill: var(--unia) } .geo circle.niagara { fill: var(--niagara) } .geo circle.nnbl { fill: var(--nnbl) }
-.geo circle.new { stroke: var(--hl); stroke-width: 1.4 }
+.geo circle.new { stroke: var(--hl); stroke-width: 1.4; transform-box: fill-box; transform-origin: center; animation: emerge .5s ease-out }
+@keyframes emerge { from { transform: scale(2.6); opacity: 0 } 60% { opacity: 1 } to { transform: scale(1); opacity: 1 } }
+.tip { position: absolute; pointer-events: none; background: var(--ink); color: var(--paper); font: 500 .8rem/1.3 var(--f-ui); padding: 5px 8px; border-radius: 4px; max-width: 240px; z-index: 2; transform: translate(-50%, calc(-100% - 10px)) }
+.tip span { display: block; font-weight: 400; opacity: .8 }
 .geo circle.dim { opacity: .25 }
-.controls { display: grid; grid-template-columns: auto auto minmax(0, 1fr); gap: 12px 16px; align-items: center; padding: 10px 4px 2px }
-.year { font: 500 2.4rem/1 var(--f-mono); font-variant-numeric: tabular-nums; min-width: 4.2ch }
-button.play { font: 500 .9rem var(--f-ui); padding: 7px 12px; border: 1px solid var(--rule); background: var(--bg); color: var(--ink); border-radius: 3px; cursor: pointer }
+.controls { display: grid; grid-template-columns: auto auto minmax(0, 1fr); gap: 8px 18px; align-items: center; padding: 0 2px 10px }
+.year { font: 600 3.4rem/.9 var(--f-display); font-variant-numeric: tabular-nums lining-nums; min-width: 4.2ch; letter-spacing: -.02em }
+button.play { font: 600 .95rem var(--f-ui); padding: 9px 16px; border: 0; background: var(--ink); color: var(--paper); border-radius: 999px; cursor: pointer; min-height: 40px }
 input[type=range] { width: 100%; accent-color: var(--hl) }
 .ticks { grid-column: 3; display: flex; justify-content: space-between; font: .72rem var(--f-mono); color: var(--muted); margin-top: -10px }
-.toggles { display: flex; flex-wrap: wrap; gap: 8px; padding: 10px 4px 0 }
-.toggle { font: 500 .88rem var(--f-ui); display: inline-flex; gap: 8px; align-items: center; padding: 6px 10px; border: 1px solid var(--rule); border-radius: 3px; background: var(--bg); color: var(--ink); cursor: pointer }
-.toggle[aria-pressed=false] { opacity: .5 } .toggle[aria-pressed=false] .dot { background: transparent; box-shadow: inset 0 0 0 1.5px var(--muted) }
-.toggle b { font: 500 .85rem var(--f-mono); font-variant-numeric: tabular-nums }
+.toggles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding: 12px 0 0 }
+.toggle { font: 500 .9rem var(--f-ui); display: flex; gap: 8px; align-items: center; padding: 7px 10px; border: 1px solid var(--rule); border-left: 5px solid var(--mv); border-radius: 4px; background: var(--bg); color: var(--ink); cursor: pointer; min-height: 40px; text-align: left }
+.toggle[aria-pressed=false] { opacity: .45; border-left-color: var(--rule) } .toggle[aria-pressed=false] .dot { background: transparent; box-shadow: inset 0 0 0 1.5px var(--muted) }
+.toggle .dot { width: 12px; height: 12px }
+.toggle b { margin-left: auto; font: 500 .9rem var(--f-mono); font-variant-numeric: tabular-nums }
+.nacw { --mv: var(--nacw) } .council { --mv: var(--council) } .naacp { --mv: var(--naacp) } .unia { --mv: var(--unia) } .niagara { --mv: var(--niagara) } .nnbl { --mv: var(--nnbl) }
 .pending { font: .82rem var(--f-ui); color: var(--muted); padding: 8px 4px 0 }
-svg.spark { width: 100%; height: 90px; display: block; margin-top: 8px }
+svg.spark { width: 100%; height: auto; display: block; margin-top: 10px }
 .spark text { font: 10px var(--f-mono); fill: var(--muted) } .spark .axis { stroke: var(--rule) } .spark .now { stroke: var(--hl) }
 .spark path { fill: none; stroke-width: 1.8 } .spark path.after { stroke-dasharray: 3 4; stroke-width: 1.2; opacity: .7 } .spark path.nacw { stroke: var(--nacw) } .spark path.council { stroke: var(--council) } .spark path.naacp { stroke: var(--naacp) } .spark path.unia { stroke: var(--unia) } .spark path.niagara { stroke: var(--niagara) } .spark path.nnbl { stroke: var(--nnbl) }
-aside.panel { background: var(--paper); border: 1px solid var(--rule); border-radius: 4px; padding: 14px 16px; max-height: 78vh; overflow: auto }
+aside.panel { background: var(--paper); border-top: 3px solid var(--hl); border-radius: 6px; padding: 14px 16px; max-height: 78vh; overflow: auto; position: sticky; top: 12px }
 aside.panel .empty { color: var(--muted); font-size: .95rem }
 .mini { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px }
-.mini li { display: grid; gap: 2px } .mini .meta { font: .8rem var(--f-ui); color: var(--muted) }
+.mini li { display: grid; gap: 2px; border-bottom: 1px solid var(--rule); padding-bottom: 8px } .mini .meta { font: .8rem var(--f-ui); color: var(--muted) }
 
 /* lists and cards */
 .filters { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; padding-block: 8px 4px; font: .9rem var(--f-ui) }
@@ -98,13 +108,23 @@ aside.panel .empty { color: var(--muted); font-size: .95rem }
 .card .clip.wide { max-width: 1000px }
 .card .none { font: .85rem var(--f-ui); color: var(--muted); padding: 8px }
 .card .note { font-size: .95rem; color: var(--muted) }
-.orgs { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-top: 10px }
-.org { background: var(--paper); border: 1px solid var(--rule); border-radius: 4px; padding: 14px 16px; display: grid; gap: 6px; text-decoration: none }
+.orgs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 10px }
+.org { background: var(--paper); border: 1px solid var(--rule); border-top: 4px solid var(--mv); border-radius: 6px; padding: 12px 14px; display: grid; gap: 6px; text-decoration: none; min-width: 0 }
+.org:hover { box-shadow: 0 2px 10px rgb(0 0 0 / .12) }
+.org svg.geo { margin: 2px 0 4px } .org .geo .state { stroke-width: 1.4 }
 .org .n { font: 500 1.6rem var(--f-mono); font-variant-numeric: tabular-nums }
 .summary { display: flex; flex-wrap: wrap; gap: 8px 22px; font: .95rem var(--f-ui); margin: 6px 0 12px }
 .countymap { max-width: 520px; background: var(--paper); border: 1px solid var(--rule); border-radius: 4px; padding: 8px }
 footer { border-top: 1px solid var(--rule); font: .85rem var(--f-ui); color: var(--muted); padding-block: 18px 30px }
 footer p { max-width: 80ch; margin: 0 0 8px }
+@media (max-width: 760px) { .orgs { grid-template-columns: repeat(2, minmax(0, 1fr)) } }
+@media (max-width: 600px) {
+  .controls { grid-template-columns: auto auto } .year { font-size: 2.6rem }
+  .controls input[type=range], .controls .ticks { grid-column: 1 / -1 } .controls .ticks { margin-top: -6px }
+  .toggles { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .orgs { grid-template-columns: minmax(0, 1fr) } aside.panel { max-height: none; position: static }
+  .mapbox { padding: 10px }
+}
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important } }
 </style>
 
@@ -124,7 +144,7 @@ footer p { max-width: 80ch; margin: 0 0 8px }
 <script>
 const $ = s => document.querySelector(s), esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 let D, GEO, M = {}, Y0 = 1896, Y1 = 1925;
-const state = { year: 1925, on: {}, sel: null };
+const state = { year: 1925, on: {}, sel: null, timer: null, playing: false };
 const fmt = d => { if (!d) return ""; const [y, m, dd] = d.split("-").map(Number); if (!m) return String(y);
   return new Date(y, m - 1, dd || 1).toLocaleDateString("en-US", dd ? {year: "numeric", month: "short", day: "numeric"} : {year: "numeric", month: "long"}); };
 
@@ -156,39 +176,51 @@ function card(u, opts = {}) {
 }
 
 // ---------------------------------------------------------------- map
-function mapSVG(cls, focusFips) {
-  const cs = Object.entries(GEO.counties).map(([f, d]) => `<path class="county${D.counties[f] ? " has" : ""}${f === focusFips ? " sel" : ""}" data-f="${f}" d="${d}"/>`).join("");
+function mapSVG(cls, focusFips, statesOnly) {
+  const cs = statesOnly ? "" : Object.entries(GEO.counties).map(([f, d]) => `<path class="county${D.counties[f] ? " has" : ""}${f === focusFips ? " sel" : ""}" data-f="${f}" d="${d}"/>`).join("");
   return `<svg class="geo ${cls}" viewBox="0 0 ${GEO.w} ${GEO.h}" role="img" aria-label="Map of the United States, 1910 counties">
     <g>${GEO.states.map(d => `<path class="state" d="${d}"/>`).join("")}</g><g>${cs}</g><g class="dots"></g></svg>`;
 }
+// dot radius in map units: at least ~3 screen pixels, whatever the map's rendered width
+const dotR = (svg, base) => { const w = svg.getBoundingClientRect().width || 800, vb = svg.viewBox.baseVal.width || GEO.w;
+  return Math.min(base * 2.5, Math.max(base, 3 * vb / w)); };
 function drawDots(svg, list, r = 3.2) {
-  const g = svg.querySelector(".dots");
-  g.innerHTML = list.filter(u => u.xy).map(u => { const [x, y] = u.xy, off = (D.movements.findIndex(m => m.id === u.m) - (D.movements.length - 1) / 2) * 1.6;   // movements side by side at a town
-    return `<circle class="${u.m}${u.y0 === state.year && svg.classList.contains("map") ? " new" : ""}" data-id="${u.id}" cx="${x + off}" cy="${y}" r="${r}"><title>${esc(u.label)}, ${esc(u.place)}</title></circle>`; }).join("");
+  const g = svg.querySelector(".dots"), order = Object.fromEntries(D.movements.map((m, i) => [m.id, i]));
+  // units at the same point fan out on a golden-angle spiral (deterministic: movement order, then first date, then id)
+  const at = {}; list.filter(u => u.xy).forEach(u => (at[u.xy.join(",")] ??= []).push(u));
+  const sel = state.sel && state.sel.join(",");
+  g.innerHTML = Object.entries(at).map(([k, us]) => { us.sort((a, b) => order[a.m] - order[b.m] || (a.first || "").localeCompare(b.first || "") || a.id.localeCompare(b.id));
+    return us.map((u, i) => { const a = i * 2.399963, d = r * (us.length > 8 ? 0.45 : 1.05) * Math.sqrt(i), [x, y] = u.xy;   // dense towns pack tighter, so a city stays a city
+      const cls = u.m + (u.y0 === state.year && svg.classList.contains("map") && state.playing ? " new" : "") + (k === sel && svg.classList.contains("map") ? " selected" : "");
+      return `<circle class="${cls}" data-id="${u.id}" cx="${(x + Math.cos(a) * d).toFixed(1)}" cy="${(y + Math.sin(a) * d).toFixed(1)}" r="${r.toFixed(2)}"></circle>`; }).join(""); }).join("");
 }
 function visible() { return D.units.filter(u => state.on[u.m] && u.y0 && u.y0 <= state.year); }
 function renderMap() {
   const ms = D.movements;
   $("#view").innerHTML = `
-    <p class="eyebrow">The atlas</p>
-    <h1>Where Black organizations took root, ${Y0}–${Y1}</h1>
+    <p class="eyebrow">The atlas · ${D.units.length.toLocaleString()} local units · ${Object.keys(D.counties).length} counties</p>
+    <h1 class="cover">Where Black organizations took root, <em>${Y0}–${Y1}</em></h1>
     <p class="lede">Each dot is one local unit, placed at its town in the year it first appears in the records. Move the year or press play to watch them appear. Click a dot for the evidence, or a shaded county for everything there.</p>
-    <div class="atlas"><div class="mapbox">${mapSVG("map")}
+    <div class="atlas"><div class="mapbox">
       <div class="controls"><div class="year" id="yr" aria-live="polite">${state.year}</div>
-        <button class="play" id="play" type="button">Play</button>
+        <button class="play" id="play" type="button">▶ Play</button>
         <input type="range" id="yrange" min="${Y0}" max="${Y1}" step="1" value="${state.year}" aria-label="Year">
         <div class="ticks"><span>${Y0}</span><span>1905</span><span>1915</span><span>${Y1}</span></div></div>
-      <div class="toggles" id="toggles">${ms.map(m => `<button class="toggle" type="button" data-m="${m.id}" aria-pressed="${state.on[m.id]}"><span class="dot ${m.id}"></span>${esc(m.short)} <b data-n="${m.id}"></b></button>`).join("")}</div>
+      ${mapSVG("map")}<div class="tip" id="tip" hidden></div>
+      <div class="toggles" id="toggles">${ms.map(m => `<button class="toggle ${m.id}" type="button" data-m="${m.id}" aria-pressed="${state.on[m.id]}"><span class="dot ${m.id}"></span>${esc(m.short)} <b data-n="${m.id}"></b></button>`).join("")}</div>
       <div class="pending" id="cover" aria-live="polite"></div>
-      <div class="pending">Still being checked: ${D.pending.join(", ")}.</div>
-      <svg class="spark" id="spark" viewBox="0 0 600 90" preserveAspectRatio="none" aria-label="Units recorded by year"></svg>
+      ${D.pending && D.pending.length ? `<div class="pending">Still being checked: ${D.pending.join(", ")}.</div>` : ""}
+      <svg class="spark" id="spark" viewBox="0 0 600 90" aria-label="Units recorded by year"></svg>
     </div><aside class="panel" id="panel"><p class="empty">Select a dot or a county on the map.</p></aside></div>
     <h2>Organizations</h2><div class="orgs">${ms.map(m => { const n = D.units.filter(u => u.m === m.id).length;
-      return `<a class="org" href="#org-${m.id}"><span class="chip"><span class="dot ${m.id}"></span>${esc(m.years)}</span><span class="n">${n}</span><span><b>${esc(m.name)}</b>: ${esc(m.units)}</span></a>`; }).join("")}</div>`;
-  const svg = $("svg.map");
+      return `<a class="org ${m.id}" href="#org-${m.id}"><span class="chip"><span class="dot ${m.id}"></span>${esc(m.years)}</span>${mapSVG("mini mini-" + m.id, null, true)}<span class="n">${n.toLocaleString()}</span><span><b>${esc(m.name)}</b>: ${esc(m.units)}</span></a>`; }).join("")}</div>`;
+  const svg = $("svg.map"), tip = $("#tip");
   const update = () => {
     $("#yr").textContent = state.year; $("#yrange").value = state.year;
-    drawDots(svg, visible());
+    const vis = visible(); drawDots(svg, vis, dotR(svg, 3.2));
+    const lit = new Set(vis.map(u => u.fips)); svg.querySelectorAll("path.county").forEach(p => p.classList.toggle("lit", lit.has(p.dataset.f)));
+    D.movements.forEach(m => { const mini = $(".mini-" + m.id); if (mini) drawDots(mini, D.units.filter(u => u.m === m.id && u.y0 && u.y0 <= state.year), 7); });
+    if (state.sel) { const u = vis.find(x => x.xy && x.xy.join(",") === state.sel.join(",")); if (u) showPlace(u, true); else { state.sel = null; $("#panel").innerHTML = `<p class="empty">Select a dot or a county on the map.</p>`; } }
     D.movements.forEach(m => { const el = $(`[data-n="${m.id}"]`), pre = state.year < m.start;   // before its records: unknown, not zero
       el.textContent = pre ? "—" : D.units.filter(u => u.m === m.id && u.y0 && u.y0 <= state.year).length;
       el.title = pre ? `Records begin ${m.start}` : state.year > m.end ? `Records end ${m.end}` : ""; });
@@ -199,22 +231,27 @@ function renderMap() {
   $("#yrange").oninput = e => { state.year = +e.target.value; update(); };
   $("#toggles").onclick = e => { const b = e.target.closest(".toggle"); if (!b) return;
     state.on[b.dataset.m] = !state.on[b.dataset.m]; b.setAttribute("aria-pressed", state.on[b.dataset.m]); update(); };
-  let timer = null;
+  const stop = () => { clearInterval(state.timer); state.timer = null; state.playing = false; const b = $("#play"); if (b) b.textContent = "▶ Play"; };
   $("#play").onclick = () => {
-    if (timer) { clearInterval(timer); timer = null; $("#play").textContent = "Play"; return; }
+    if (state.timer) return stop();
     if (state.year >= Y1) state.year = Y0 - 1;
-    $("#play").textContent = "Pause";
-    timer = setInterval(() => { state.year++; update(); if (state.year >= Y1) { clearInterval(timer); timer = null; $("#play").textContent = "Play"; } },
-      matchMedia("(prefers-reduced-motion: reduce)").matches ? 900 : 550);
+    $("#play").textContent = "❚❚ Pause"; state.playing = true;
+    state.timer = setInterval(() => { if (!$("#play")) return stop(); state.year++; update(); if (state.year >= Y1) { stop(); update(); } },
+      matchMedia("(prefers-reduced-motion: reduce)").matches ? 900 : 600);
   };
+  svg.onmousemove = e => { const c = e.target.closest("circle"); if (!c) { tip.hidden = true; return; }
+    const u = D.units.find(x => x.id === c.dataset.id), b = $(".mapbox").getBoundingClientRect();
+    tip.innerHTML = `${esc(u.label)}<span>${esc(u.place)}, ${esc(u.stn)} · ${esc(M[u.m].short)} · ${u.y0}</span>`;
+    tip.style.left = (e.clientX - b.left) + "px"; tip.style.top = (e.clientY - b.top) + "px"; tip.hidden = false; };
+  svg.onmouseleave = () => { tip.hidden = true; };
   svg.onclick = e => {
     const c = e.target.closest("circle");
-    if (c) { const u = D.units.find(x => x.id === c.dataset.id); return showPlace(u); }
+    if (c) { const u = D.units.find(x => x.id === c.dataset.id); state.sel = u.xy; drawDots(svg, visible(), dotR(svg, 3.2)); return showPlace(u); }
     const p = e.target.closest("path.county.has"); if (p) location.hash = "county-" + p.dataset.f;
   };
   update();
 }
-function showPlace(u) {
+function showPlace(u, quiet) {
   const here = visible().filter(x => x.xy && x.xy[0] === u.xy[0] && x.xy[1] === u.xy[1]);
   $("#panel").innerHTML = `<p class="eyebrow">${esc(u.stn)}</p><h2 style="margin-top:2px">${esc(u.place)}</h2>
     ${u.fips ? `<p class="how"><a href="#county-${u.fips}">${esc(u.county)}: all units ›</a></p>` : ""}
@@ -249,7 +286,7 @@ function renderOrg(id) {
       <label for="fs">State<select id="fs"><option value="">All states</option>${sts.map(s => `<option>${esc(s)}</option>`).join("")}</select></label>
       <span class="count" id="fc"></span></form><div id="list"></div>
     <h2>Source</h2><p class="lede">${esc(m.source)}</p>`;
-  drawDots($("svg.orgmap"), us, 3.4);
+  drawDots($("svg.orgmap"), us, dotR($("svg.orgmap"), 3.4));
   $("svg.orgmap").onclick = e => { const c = e.target.closest("circle"); if (c) location.hash = c.dataset.id; };
   const draw = () => {
     const q = $("#fq").value.trim().toLowerCase(), st = $("#fs").value;
@@ -302,6 +339,8 @@ function renderUnit(id) {
 
 // ---------------------------------------------------------------- router
 function route() {
+  if (state.timer) { clearInterval(state.timer); state.timer = null; state.playing = false; }
+  state.sel = null;
   const h = decodeURIComponent(location.hash.slice(1));
   document.querySelectorAll("nav.main a").forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + (h || "map")));
   if (h.startsWith("org-")) renderOrg(h.slice(4));
