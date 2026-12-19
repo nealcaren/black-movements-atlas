@@ -357,7 +357,7 @@ function route() {
   else renderMap();
   if (h && h !== "map") window.scrollTo(0, 0);
 }
-Promise.all([fetch("data.json?v=08c9a8d0").then(r => r.json()), fetch("geo.json?v=08c9a8d0").then(r => r.json())]).then(([d, g]) => {
+Promise.all([fetch("data.json?v=e711bc55").then(r => r.json()), fetch("geo.json?v=e711bc55").then(r => r.json())]).then(([d, g]) => {
   D = d; GEO = g; D.movements.forEach(m => { M[m.id] = m; state.on[m.id] = true; });
   const frac = id => { let h = 0; for (const c of id) h = (h * 31 + c.charCodeAt(0)) >>> 0; return (h % 1000) / 1000; };
   D.units.forEach(u => { if (!u.y0) return; const [y, m, dd] = (u.first || String(u.y0)).split("-").map(Number);
