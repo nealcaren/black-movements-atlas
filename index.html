@@ -310,7 +310,7 @@ function route() {
   else renderMap();
   if (h && h !== "map") window.scrollTo(0, 0);
 }
-Promise.all([fetch("data.json?v=203331b3").then(r => r.json()), fetch("geo.json?v=203331b3").then(r => r.json())]).then(([d, g]) => {
+Promise.all([fetch("data.json?v=b701b913").then(r => r.json()), fetch("geo.json?v=b701b913").then(r => r.json())]).then(([d, g]) => {
   D = d; GEO = g; D.movements.forEach(m => { M[m.id] = m; state.on[m.id] = true; });
   const ys = D.units.map(u => u.y0).filter(Boolean); Y0 = Math.min(1896, ...ys); Y1 = Math.max(...ys); state.year = Y1;
   $("#nav").innerHTML = `<a href="#map">Map</a>` + D.movements.map(m => `<a href="#org-${m.id}">${esc(m.short)}</a>`).join("");
