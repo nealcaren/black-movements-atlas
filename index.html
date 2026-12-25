@@ -126,6 +126,7 @@ footer p { max-width: 80ch; margin: 0 0 8px }
   .mapbox { padding: 10px }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important } }
+.checked{font-size:.8em;color:var(--muted,#666);margin:-.4em 0 .6em}
 </style>
 
 </head><body>
@@ -170,7 +171,7 @@ function card(u, opts = {}) {
       <span class="chip"><span class="dot ${u.m}"></span>${esc(m.short)}</span>
       ${opts.place ? `<span class="how">${esc(u.place)}${u.county ? `, <a href="#county-${u.fips}">${esc(u.county)}</a>` : ""}, ${esc(u.stn)}</span>` : ""}</div>
     <div class="how">${esc(u.how)}</div>
-    <blockquote>${esc(u.quote)}</blockquote>${clip}
+    <blockquote>${esc(u.quote)}</blockquote>${u.checked ? '<p class="checked">Transcribed from the page image.</p>' : ''}${clip}
     <div class="src"><span>${esc(u.src)}</span>${u.link ? `<a href="${esc(u.link)}" target="_blank" rel="noopener">See the full page ↗</a>` : ""}</div>
     <div class="note">${esc(u.seen)} First appears ${esc(fmt(u.first))}.${u.also ? " " + esc(u.also) : ""}</div></article>`;
 }
@@ -357,7 +358,7 @@ function route() {
   else renderMap();
   if (h && h !== "map") window.scrollTo(0, 0);
 }
-Promise.all([fetch("data.json?v=e711bc55").then(r => r.json()), fetch("geo.json?v=e711bc55").then(r => r.json())]).then(([d, g]) => {
+Promise.all([fetch("data.json?v=91d6df86").then(r => r.json()), fetch("geo.json?v=91d6df86").then(r => r.json())]).then(([d, g]) => {
   D = d; GEO = g; D.movements.forEach(m => { M[m.id] = m; state.on[m.id] = true; });
   const frac = id => { let h = 0; for (const c of id) h = (h * 31 + c.charCodeAt(0)) >>> 0; return (h % 1000) / 1000; };
   D.units.forEach(u => { if (!u.y0) return; const [y, m, dd] = (u.first || String(u.y0)).split("-").map(Number);
